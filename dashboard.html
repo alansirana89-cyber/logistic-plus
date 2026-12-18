@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOGISTIC PLUS | لوحة التحكم</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="print.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- القائمة الجانبية -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <img src="IMG-20261217-WA0016.jpg" alt="Logo" onerror="this.style.background='#7A1228'">
+        <div>
+          <h2>LOGISTIC PLUS</h2>
+          <small style="color:var(--text-muted);" id="roleBadge">مدير النظام</small>
+        </div>
+      </div>
+      <nav class="nav-list" id="sidebarNav"></nav>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+      <!-- ترويسة الطباعة الرسمية (تظهر فقط في Print Preview / A4) -->
+      <div class="print-header">
+        <div class="print-header-info">
+          <h1>LOGISTIC PLUS</h1>
+          <p>منصة إدارة الخدمات اللوجستية والنقل والتخزين - اليمن</p>
+          <p><strong>تقرير:</strong> <span id="printTitle">لوحة التحكم</span> | <strong>التاريخ:</strong> <span id="printDate"></span></p>
+        </div>
+        <img src="IMG-20261217-WA0016.jpg" alt="LOGISTIC PLUS Logo">
+      </div>
+
+      <!-- الشريط العلوي -->
+      <header class="topbar no-print">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button class="btn btn-outline btn-sm" id="menuBtn" style="display:none;"><i data-lucide="menu"></i></button>
+          <div>
+            <h3 id="pageTitle" style="font-weight:800;">لوحة التحكم الرئيسية</h3>
+            <small style="color:var(--text-muted);" id="welcomeUser">أهلاً بك</small>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-outline btn-sm" id="themeToggle" title="تبديل الوضع الليلي/النهاري"><i data-lucide="moon"></i></button>
+          <button class="btn btn-outline btn-sm" onclick="window.print()" title="طباعة A4"><i data-lucide="printer"></i> طباعة</button>
+          <button class="btn btn-danger btn-sm" id="logoutBtn"><i data-lucide="log-out"></i></button>
+          <!-- داخل .topbar-actions في dashboard.html -->
+<div style="position:relative;">
+  <button class="btn btn-outline btn-sm" id="notifBtn" title="الإشعارات" onclick="toggleNotifDrawer()">
+    <i data-lucide="bell"></i>
+    <span id="notifBadge" class="badge badge-warning" style="padding:1px 6px;font-size:0.7rem;display:none;">0</span>
+  </button>
+  <div id="notifPanel" class="card no-print" style="display:none;position:fixed;left:20px;top:74px;width:340px;max-width:92vw;max-height:70vh;overflow-y:auto;z-index:1200;padding:14px;">
+    <div class="card-header" style="margin-bottom:10px;">
+      <strong style="font-size:0.9rem;">الإشعارات والتنبيهات</strong>
+      <button class="btn btn-outline btn-sm" onclick="markAllNotifsRead()">تعليم الكل مقروء</button>
+    </div>
+    <div id="notifList"></div>
+  </div>
+</div>
+        </div>
+      </header>
+
+      <!-- منطقة العرض المتغيرة -->
+      <div id="viewContainer"></div>
+    </main>
+
+    <!-- القائمة السفلية للهاتف -->
+    <nav class="bottom-nav no-print">
+      <div class="bottom-nav-item active" onclick="navigate('dashboard')"><i data-lucide="layout-dashboard"></i><span>الرئيسية</span></div>
+      <div class="bottom-nav-item" onclick="navigate('orders')"><i data-lucide="package"></i><span>الطلبات</span></div>
+      <div class="bottom-nav-item" onclick="navigate('shipments')"><i data-lucide="truck"></i><span>الشحنات</span></div>
+      <div class="bottom-nav-item" onclick="navigate('calculator')"><i data-lucide="calculator"></i><span>الحاسبة</span></div>
+      <div class="bottom-nav-item" onclick="document.getElementById('sidebar').classList.toggle('open')"><i data-lucide="menu"></i><span>المزيد</span></div>
+    </nav>
+  </div>
+
+  <!-- النافذة المنبثقة (Modal) -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <div class="card-header">
+        <h3 class="card-title" id="modalTitle">نموذج</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal()"><i data-lucide="x"></i></button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+  <script src="modules.js"></script>
+  <script src="modules-final.js"></script>
+  <script src="core-upgrade.js"></script>
+  <script src="reports-upgrade.js"></script>
+  <script src="crud-actions-patch.js"></script>
+</body>
+</html>

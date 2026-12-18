@@ -1,0 +1,138 @@
+:root {
+  /* الألوان الأساسية - الهوية الكبدية */
+  --primary: #7A1228;       /* الأحمر الغامق الكبدي */
+  --primary-dark: #540A1A;
+  --primary-light: #9E1C38;
+  --accent: #F57C00;        /* البرتقالي للمسات والتنبيهات فقط */
+  --accent-soft: rgba(245, 124, 0, 0.12);
+
+  /* الوضع النهاري (Light Mode) */
+  --bg-body: #F3F4F6;
+  --bg-card: #FFFFFF;
+  --bg-sidebar: #FFFFFF;
+  --bg-input: #F9FAFB;
+  --text-main: #111827;
+  --text-muted: #6B7280;
+  --border-color: #E5E7EB;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 8px 24px rgba(122, 18, 40, 0.08);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+}
+
+[data-theme="dark"] {
+  --bg-body: #0F1115;
+  --bg-card: #181B21;
+  --bg-sidebar: #14171C;
+  --bg-input: #22262E;
+  --text-main: #F9FAFB;
+  --text-muted: #9CA3AF;
+  --border-color: #2A2F3A;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', 'Tajawal', sans-serif; }
+body { background: var(--bg-body); color: var(--text-main); direction: rtl; transition: background 0.25s, color 0.25s; overflow-x: hidden; }
+/* تثبيت عمود الإجراءات كخلية جدول واحدة متصلة في جميع الأقسام */
+table {
+  border-collapse: collapse;
+}
+
+th:last-child,
+td:last-child {
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+}
+
+td:last-child .btn,
+td:last-child button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  margin-inline-start: 6px;
+  vertical-align: middle;
+}
+
+td:last-child .btn:first-child,
+td:last-child button:first-child {
+  margin-inline-start: 0;
+}
+
+/* منع أي خلية إجراءات كانت مضبوطة بـ flex من كسر الجدول */
+td[data-lp-ip],
+td[data-patch-actions] {
+  display: table-cell !important;
+}
+/* توحيد صفوف الجداول وتثبيت عمود الإجراءات */
+table {
+  width: 100%;
+  border-collapse: collapse !important;
+  table-layout: auto;
+}
+
+thead, tbody, tr {
+  display: table-row-group;
+}
+
+tr {
+  display: table-row !important;
+  white-space: nowrap;
+}
+
+th, td {
+  display: table-cell !important;
+  vertical-align: middle !important;
+}
+
+/* تثبيت خلية الإجراءات كخلية واحدة */
+th:last-child,
+td:last-child {
+  white-space: nowrap !important;
+  min-width: max-content;
+  text-align: center;
+  vertical-align: middle !important;
+}
+
+/* إبقاء جميع أزرار الإجراءات في صف واحد */
+td:last-child .btn,
+td:last-child button {
+  display: inline-flex !important;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap !important;
+  flex-shrink: 0;
+  margin: 3px;
+}
+
+/* منع تقسيم خلية الإجراءات */
+td[data-lp-ip],
+td[data-patch-actions] {
+  display: table-cell !important;
+  white-space: nowrap !important;
+}
+
+/* منع انقسام محتويات صف الجدول */
+tr > td,
+tr > th {
+  white-space: nowrap;
+}
+.lp-search-option:hover {
+  background: rgba(128, 0, 32, 0.12);
+}
+
+body.dark-mode .lp-search-suggestions,
+body.dark .lp-search-suggestions,
+[data-theme="dark"] .lp-search-suggestions {
+  background: var(--card-bg, #1e293b) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode .lp-search-option:hover,
+body.dark .lp-search-option:hover,
+[data-theme="dark"] .lp-search-option:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+}

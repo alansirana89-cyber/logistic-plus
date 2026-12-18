@@ -1,0 +1,89 @@
+@media print {
+  @page { size: A4 portrait; margin: 14mm; }
+  body { background: #fff !important; color: #000 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .sidebar, .topbar, .bottom-nav, .no-print, .btn, .modal-overlay { display: none !important; }
+  .main-content { margin: 0 !important; width: 100% !important; padding: 0 !important; }
+  .card { border: 1px solid #ccc !important; box-shadow: none !important; page-break-inside: avoid; }
+
+  .print-header {
+    display: flex !important; justify-content: space-between; align-items: center;
+    border-bottom: 3px solid #7A1228; padding-bottom: 12px; margin-bottom: 20px;
+  }
+  .print-header img { width: 70px !important; height: 70px !important; object-fit: contain !important; display: block !important; }
+  .print-header-info h1 { font-size: 18pt; color: #7A1228; margin: 0; }
+  .print-header-info p { font-size: 10pt; color: #444; margin: 2px 0; }
+  table { min-width: 100% !important; }
+  th { background: #7A1228 !important; color: #fff !important; }
+  .clickable-id { background: none !important; color: #000 !important; padding: 0 !important; }
+}
+.print-header { display: none; }
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  /* إجبار الوضع الفاتح عند الطباعة حتى لو كان الوضع الليلي مفعلاً */
+  html,
+  html[data-theme="dark"],
+  body,
+  body.dark-mode,
+  body.dark {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #111827 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .main,
+  .content,
+  .content-area,
+  #viewContainer,
+  .card,
+  .kpi-card,
+  .stat-card,
+  .chart-card,
+  .table-responsive,
+  table,
+  th,
+  td {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #111827 !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+
+  .sidebar,
+  .topbar,
+  .no-print,
+  .lp-search-wrap,
+  button,
+  .btn {
+    display: none !important;
+  }
+
+  /* ترويسة الشعار في الطباعة */
+  .lp-print-header {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid #6b1428;
+  }
+
+  .lp-print-header img {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+  }
+}
+
+/* إخفاء ترويسة الطباعة في الشاشة العادية */
+.lp-print-header {
+  display: none;
+}

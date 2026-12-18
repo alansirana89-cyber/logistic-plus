@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول - LOGISTIC PLUS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: radial-gradient(circle at top right, #7A1228 0%, #2B0710 48%, #111827 100%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 630px;
+      background: var(--bg-card);
+      border-radius: 26px;
+      display: grid;
+      grid-template-columns: 235px 1fr;
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-color);
+    }
+
+    .login-side {
+      background: linear-gradient(170deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 28px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .login-logo-box {
+      width: 112px;
+      height: 112px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.96);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .login-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 18px;
+    }
+
+    .login-side h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      margin: 2px 0 0;
+    }
+
+    .login-side p {
+      font-size: 0.78rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.88);
+      margin: 0;
+    }
+
+    .login-body {
+      padding: 26px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .login-head {
+      margin-bottom: 16px;
+    }
+
+    .login-head h3 {
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    .login-head p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .login-body .form-group {
+      margin-bottom: 10px;
+    }
+
+    .login-body .form-group label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .login-body .form-control {
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      border-radius: 14px;
+      height: 38px;
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap .form-control {
+      width: 100%;
+      padding-left: 36px;
+    }
+
+    .password-wrap button {
+      position: absolute;
+      left: 8px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 4px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      justify-content: center;
+      height: 38px;
+      padding: 0 14px;
+      margin-top: 8px;
+      font-size: 0.84rem;
+      border-radius: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .login-card {
+        max-width: 375px;
+        grid-template-columns: 1fr;
+        border-radius: 24px;
+      }
+      .login-side {
+        padding: 22px 16px;
+        gap: 8px;
+      }
+      .login-logo-box {
+        width: 92px;
+        height: 92px;
+        border-radius: 22px;
+      }
+      .login-body {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card">
+      <aside class="login-side">
+        <div class="login-logo-box">
+          <img src="IMG-20261217-WA0016.jpg" alt="شعار LOGISTIC PLUS" onerror="this.style.display='none'">
+        </div>
+        <h2>LOGISTIC PLUS</h2>
+        <p>إدارة النقل والتخزين والشحن<br>صنعاء وجميع المحافظات</p>
+      </aside>
+
+      <section class="login-body">
+        <div class="login-head">
+          <h3>تسجيل الدخول</h3>
+          <p>اختر نوع الحساب وأدخل بياناتك للمتابعة</p>
+        </div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginRole">نوع الحساب</label>
+            <select id="loginRole" class="form-control">
+              <option value="admin">إدارة المنصة</option>
+              <option value="merchant">تاجر / مستورد</option>
+              <option value="provider">صاحب شاحنة / مستودع</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="username">اسم المستخدم</label>
+            <input type="text" id="username" class="form-control" required value="admin" placeholder="أدخل اسم المستخدم">
+          </div>
+
+          <div class="form-group">
+            <label for="password">كلمة المرور</label>
+            <div class="password-wrap">
+              <input type="password" id="password" class="form-control" required value="1234" placeholder="أدخل كلمة المرور">
+              <button type="button" id="togglePwd" aria-label="إظهار أو إخفاء كلمة المرور">
+                <i data-lucide="eye" style="width:15px;height:15px;"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary submit-btn">
+            <i data-lucide="log-in" style="width:15px;height:15px;"></i>
+            دخول إلى النظام
+          </button>
+
+          <p id="loginErr" style="color:#DC2626;font-size:0.76rem;margin-top:8px;display:none;"></p>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const savedTheme = localStorage.getItem('lp_theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    lucide.createIcons();
+
+    document.getElementById('togglePwd').addEventListener('click', () => {
+      const input = document.getElementById('password');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const role = document.getElementById('loginRole').value;
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (['admin', 'merchant', 'provider'].includes(username) && password === '1234') {
+        const names = {
+          admin: 'إدارة المنصة',
+          merchant: 'شركة سبأ التجارية',
+          provider: 'مؤسسة النقل الحديث'
+        };
+        localStorage.setItem('lp_session', JSON.stringify({ username, role, name: names[role] }));
+        window.location.href = 'dashboard.html';
+      } else {
+        const err = document.getElementById('loginErr');
+        err.textContent = 'بيانات الدخول غير صحيحة.';
+        err.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
